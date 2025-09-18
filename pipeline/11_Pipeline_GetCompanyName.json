@@ -1,0 +1,100 @@
+{
+	"name": "11_Pipeline_GetCompanyName",
+	"properties": {
+		"activities": [
+			{
+				"name": "LookupCompanyName",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlDWSource",
+						"sqlReaderStoredProcedureName": "[dbo].[GetCompanyName]",
+						"storedProcedureParameters": {
+							"pCustomerID": {
+								"type": "Int32",
+								"value": "277"
+							}
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "synapseworkspace07_customer",
+						"type": "DatasetReference"
+					}
+				}
+			},
+			{
+				"name": "SetCompanyName",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "LookupCompanyName",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "CompanyName",
+					"value": {
+						"value": "@activity('LookupCompanyName').output.firstRow.CompanyName",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "DefaultCompanyName",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "LookupCompanyName",
+						"dependencyConditions": [
+							"Failed"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "pipelineReturnValue",
+					"value": [
+						{
+							"key": "CompanyName",
+							"value": {
+								"type": "String",
+								"content": "Default"
+							}
+						}
+					],
+					"setSystemVariable": true
+				}
+			}
+		],
+		"variables": {
+			"CompanyName": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2025-09-17T17:17:43Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

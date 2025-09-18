@@ -1,0 +1,81 @@
+{
+	"name": "04_DataFlow_ParseLog",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "datalake0706_logdatafile",
+						"type": "DatasetReference"
+					},
+					"name": "Logstreamdata"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "synapseworkspace07_Pooldb0706_Weblogs",
+						"type": "DatasetReference"
+					},
+					"name": "WebLogSink"
+				}
+			],
+			"transformations": [
+				{
+					"name": "RenameColumn"
+				},
+				{
+					"name": "DerivedColumn"
+				},
+				{
+					"name": "Mapcolumns"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          {2025-09-16 10:23:23 172.17.0.4 GET / - 80 - 20.197.112.224 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36+(KHTML} as string,",
+				"          {+like+Gecko)+Chrome/131.0.0.0+Safari/537.36+Edg/131.0.0.0 - 200 0 0 433} as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false,",
+				"     skipLines: 4) ~> Logstreamdata",
+				"Logstreamdata select(mapColumn(",
+				"          logdata = {2025-09-16 10:23:23 172.17.0.4 GET / - 80 - 20.197.112.224 Mozilla/5.0+(Windows+NT+10.0;+Win64;+x64)+AppleWebKit/537.36+(KHTML}",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> RenameColumn",
+				"RenameColumn derive(logdata = split(logdata, \" \")) ~> DerivedColumn",
+				"DerivedColumn derive(LogDate = logdata[1],",
+				"          IPAddress = logdata[9],",
+				"          RequestedMethod = logdata[4],",
+				"          RequestResource = logdata[5]) ~> Mapcolumns",
+				"Mapcolumns sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          LogDate as date,",
+				"          IPAddress as string,",
+				"          RequestedMethod as string,",
+				"          RequestResource as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     staged: true,",
+				"     allowCopyCommand: true,",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          LogDate,",
+				"          IPAddress,",
+				"          RequestedMethod,",
+				"          RequestResource",
+				"     )) ~> WebLogSink"
+			]
+		}
+	}
+}

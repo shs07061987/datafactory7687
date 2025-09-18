@@ -1,0 +1,20 @@
+{
+	"name": "datalake0706_data_ActivityLog_Parquet",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "datalake0706",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": "parquet"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

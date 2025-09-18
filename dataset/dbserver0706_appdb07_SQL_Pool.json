@@ -1,0 +1,13 @@
+{
+	"name": "dbserver0706_appdb07_SQL_Pool",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "appdb07",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

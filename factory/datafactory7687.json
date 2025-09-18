@@ -1,0 +1,9 @@
+{
+	"name": "datafactory7687",
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1baa64a6-93f8-48f9-a82f-1acfff4d5824",
+		"tenantId": "7b521b38-eb9c-410e-acbd-766902fbab30"
+	}
+}

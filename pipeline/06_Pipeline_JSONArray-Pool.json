@@ -1,0 +1,41 @@
+{
+	"name": "06_Pipeline_JSONArray-Pool",
+	"properties": {
+		"activities": [
+			{
+				"name": "03-Dataflow-JSONArray",
+				"type": "ExecuteDataFlow",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"dataflow": {
+						"referenceName": "03_Dataflow_JsonArray",
+						"type": "DataFlowReference"
+					},
+					"staging": {
+						"linkedService": {
+							"referenceName": "datalake0706",
+							"type": "LinkedServiceReference"
+						},
+						"folderPath": "staging"
+					},
+					"compute": {
+						"coreCount": 8,
+						"computeType": "General"
+					},
+					"traceLevel": "Fine"
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2025-09-11T14:27:36Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

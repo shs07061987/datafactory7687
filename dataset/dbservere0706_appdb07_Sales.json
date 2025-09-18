@@ -1,0 +1,13 @@
+{
+	"name": "dbservere0706_appdb07_Sales",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "appdb07",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

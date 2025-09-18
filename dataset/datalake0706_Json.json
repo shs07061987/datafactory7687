@@ -1,0 +1,19 @@
+{
+	"name": "datalake0706_Json",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "datalake0706",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": "json"
+			}
+		},
+		"schema": {}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
